@@ -1,0 +1,609 @@
+/* Estilos globales */
+body {
+    background-color: #333;
+    font-family: 'Press Start 2P', cursive; /* Usa una fuente de pixel art */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Contenedor principal del juego */
+#game-container {
+    display: flex;
+    width: 90vw;
+    height: 90vh;
+    max-width: 1500px;
+    max-height: 800px;
+    border: 5px solid #222;
+    background-color: #5eccec;
+    overflow: hidden;
+}
+
+/* Panel de puntuación (1/3 de la pantalla) */
+#score-panel {
+    width: 20%; 
+    background-color: #444;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-around;
+
+    
+}
+#score-panel h1 {
+    color: #0baad6; 
+    text-shadow: 3px 3px #000;
+    font-size: 40px;
+}
+
+#score-display{
+    
+    background-color: #000; /* Fondo negro */
+    padding: 10px 20px; /* Espaciado interno */
+    white-space: nowrap;
+
+    /* --- Nuevos estilos para los bordes pixelados --- */
+    border: none; /* Elimina el borde estándar */
+    box-shadow: 
+        /* Esquina superior izquierda */
+        -3px -3px 0 0 #6d6e27,
+        -2px -3px 0 0 #6d6e27,
+        -3px -2px 0 0 #6d6e27,
+
+        /* Esquina superior derecha */
+        3px -3px 0 0 #6d6e27,
+        2px -3px 0 0 #6d6e27,
+        3px -2px 0 0 #6d6e27,
+
+        /* Esquina inferior izquierda */
+        -3px 3px 0 0 #6d6e27,
+        -2px 3px 0 0 #6d6e27,
+        -3px 2px 0 0 #6d6e27,
+
+        /* Esquina inferior derecha */
+        3px 3px 0 0 #6d6e27,
+        2px 3px 0 0 #6d6e27,
+        3px 2px 0 0 #6d6e27,
+
+        /* Borde principal (simulado) */
+        0 0 0 3px #6d6e27;
+}
+#shots-display {
+    background-color: #000;
+    padding: 10px 20px;
+    white-space: nowrap;
+    border: none;
+    box-shadow: 
+        -3px -3px 0 0 #6d6e27,
+        -2px -3px 0 0 #6d6e27,
+        -3px -2px 0 0 #6d6e27,
+        3px -3px 0 0 #6d6e27,
+        2px -3px 0 0 #6d6e27,
+        3px -2px 0 0 #6d6e27,
+        -3px 3px 0 0 #6d6e27,
+        -2px 3px 0 0 #6d6e27,
+        -3px 2px 0 0 #6d6e27,
+        3px 3px 0 0 #6d6e27,
+        2px 3px 0 0 #6d6e27,
+        3px 2px 0 0 #6d6e27,
+        0 0 0 3px #6d6e27;
+    text-align: center;
+}
+
+.bullets-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.bullet {
+    width: 24px; /* Ajusta el tamaño de la bala */
+    height: 24px;
+    image-rendering: pixelated; /* Asegura el estilo de pixel art */
+}
+#round-display{
+    
+    background-color: #000; /* Fondo negro */
+    padding: 10px 20px; /* Espaciado interno */
+    white-space: nowrap;
+
+    /* --- Nuevos estilos para los bordes pixelados --- */
+    border: none; /* Elimina el borde estándar */
+    box-shadow: 
+        /* Esquina superior izquierda */
+        -3px -3px 0 0 #6d6e27,
+        -2px -3px 0 0 #6d6e27,
+        -3px -2px 0 0 #6d6e27,
+
+        /* Esquina superior derecha */
+        3px -3px 0 0 #6d6e27,
+        2px -3px 0 0 #6d6e27,
+        3px -2px 0 0 #6d6e27,
+
+        /* Esquina inferior izquierda */
+        -3px 3px 0 0 #6d6e27,
+        -2px 3px 0 0 #6d6e27,
+        -3px 2px 0 0 #6d6e27,
+
+        /* Esquina inferior derecha */
+        3px 3px 0 0 #6d6e27,
+        2px 3px 0 0 #6d6e27,
+        3px 2px 0 0 #6d6e27,
+
+        /* Borde principal (simulado) */
+        0 0 0 3px #6d6e27;
+}
+/* Área de juego (2/3 de la pantalla) */
+#game-area {
+    width: 80%; 
+    background-image: url('img/duck-hunt-background.avif'); /* Ruta a tu imagen de fondo */
+    background-size: cover;
+    background-position: center bottom;
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+}
+.foreground-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 32%; /* Ajusta según el sprite de arbustos */
+    background-image: url('img/duck-hunt-foreground\ .avif');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: bottom;
+    z-index: 2; /* Siempre por encima del perro */
+}
+#fly-away-text {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    color: #fff;
+    z-index: 10;
+    display: none;
+    
+    background-color: #000; /* Fondo negro */
+    padding: 10px 20px; /* Espaciado interno */
+    white-space: nowrap;
+
+    /* --- Nuevos estilos para los bordes pixelados --- */
+    border: none; /* Elimina el borde estándar */
+    box-shadow: 
+        /* Esquina superior izquierda */
+        -3px -3px 0 0 #fff,
+        -2px -3px 0 0 #fff,
+        -3px -2px 0 0 #fff,
+
+        /* Esquina superior derecha */
+        3px -3px 0 0 #fff,
+        2px -3px 0 0 #fff,
+        3px -2px 0 0 #fff,
+
+        /* Esquina inferior izquierda */
+        -3px 3px 0 0 #fff,
+        -2px 3px 0 0 #fff,
+        -3px 2px 0 0 #fff,
+
+        /* Esquina inferior derecha */
+        3px 3px 0 0 #fff,
+        2px 3px 0 0 #fff,
+        3px 2px 0 0 #fff,
+
+        /* Borde principal (simulado) */
+        0 0 0 3px #fff;
+}
+
+/* Clase para cambiar el color de fondo */
+.background-fly-away {
+    background-color: #ffc1aa !important;
+    background-image: none !important;
+}
+
+/* Oculta los elementos */
+.hidden {
+    display: none;
+}
+/* Estilos del menú de inicio */
+#start-menu {
+    position: absolute; /* Permite que el menú se superponga al área de juego */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centra el menú perfectamente */
+    z-index: 10; /* Asegura que esté por encima de otros elementos */
+    background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro semitransparente */
+    padding: 30px;
+    border: 3px solid #ffd700;
+    text-align: center;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: white;
+}
+
+
+#start-menu h2 {
+    font-size: 1.8rem;
+    font-family: 'Press Start 2P', cursive;
+    color: #ffd700;
+}
+
+.mode-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.mode-button {
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    font-family: 'Press Start 2P', cursive;
+    background-color: #333;
+    color: #fff;
+    border: 2px solid #fff;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.mode-button:hover, .mode-button.active {
+    background-color: #555;
+    border-color: #ffd700;
+}
+
+#play-button {
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    font-family: 'Press Start 2P', cursive;
+    background-color: #ff4500;
+    color: #222;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#play-button:hover {
+    background-color: #ff6347;
+}
+
+/* Importante: el menú debe estar visible al inicio. 
+    Cuando el juego empiece, JavaScript le cambiará el estilo.
+*/
+#start-menu.hidden {
+    display: none;
+}
+.dog, .duck {
+    background-image: url('img/duckhunt-sprites.png');
+    background-repeat: no-repeat;
+    image-rendering: pixelated; /* Mantiene el efecto de pixel art */
+    position: absolute;
+    
+}
+
+/* Estilos específicos para el perro rastreador */
+.dog-intro {
+    width: 60px;
+    height: 58px;
+    top: 95%;
+    left: -10%; /* Inicia completamente a la izquierda */
+    transform: translate(-50%, -50%);
+    background-position: 0 0;
+    scale: 4.2 4.2;
+    z-index: 2;
+    /* QUITAMOS la animación por defecto para que JavaScript la controle */
+}
+
+/* Animación de caminata: avanza los 5 primeros sprites */
+@keyframes dog-walk {
+    to { background-position: -180px 0; } 
+}
+
+/* ¡NUEVA Animación de olfateo! solo alterna entre los sprites 4 y 5 */
+@keyframes dog-sniff {
+    from { background-position: -180px 0; } /* Sprite 4 */
+    to { background-position: -302px 0; }   /* Sprite 5 */
+}
+
+
+/* Animación parabólica SOLO de movimiento */
+@keyframes dog-parabola-move {
+    0% {
+        top: 95%;
+        left: 40%;
+    }
+    20% {
+        top: 95%;
+        left: 40%;
+    }
+    50% {
+        top: 65%;
+        left: 50%;
+    }
+    80% {
+        top: 95%;
+        left: 55%;
+    }
+    100% {
+        top: 100%;
+        left: 60%;
+        
+    }
+}
+
+/* Animación del sprite de salto */
+@keyframes dog-jump-frames {
+    from { background-position: -0px -58px; }   /* Primer frame de salto */
+    to   { background-position: -180px -58px; } /* Último frame de salto */
+}
+
+.duck {
+    position: absolute;
+    width: 40px;  /* Ancho de un solo frame del pato */
+    height: 35px; /* Alto de un solo frame del pato */
+    top: 100%;
+    left: 50%; /* Comienza fuera de la pantalla */
+    transform: translate(-50%, -50%);
+    background-position: 0 -116px; /* Posición inicial del primer sprite de vuelo */
+    z-index: 1;
+    display: none;
+    transition: transform 0.2s linear;
+}
+
+/* Animaciones de vuelo para el Pato Rosa (ya creadas) */
+@keyframes duck-fly-horizontal-pink {
+    from { background-position: 0px -116px; }
+    to { background-position: -120px -116px; }
+}
+
+@keyframes duck-fly-up-pink {
+    from { background-position: 0px -155px; }
+    to { background-position: -120px -155px; }
+}
+
+@keyframes duck-fly-away-pink {
+    from { background-position: 0px -196px; }
+    to { background-position: -120px -196px; }
+}
+
+/* Animaciones de vuelo para el Pato Negro */
+@keyframes duck-fly-horizontal-black {
+    from { background-position: -125px -116px; }
+    to { background-position: -245px -116px; }
+}
+
+@keyframes duck-fly-up-black {
+    from { background-position: -125px -155px; }
+    to { background-position: -245px -155px; }
+}
+
+@keyframes duck-fly-away-black {
+    from { background-position: -125px -196px; }
+    to { background-position: -245px -196px; }
+}
+
+/* Animaciones de vuelo para el Pato Café */
+@keyframes duck-fly-horizontal-brown {
+    from { background-position: -259px -116px; }
+    to { background-position: -379px -116px; }
+}
+
+@keyframes duck-fly-up-brown {
+    from { background-position: -259px -155px; }
+    to { background-position: -379px -155px; }
+}
+
+@keyframes duck-fly-away-brown {
+    from { background-position: -259px -196px; }
+    to { background-position: -379px -196px; }
+}
+
+.dog-with-duck{
+    background-image: url('img/duckhunt-sprites.png');
+    background-position: -330px 0;
+    width: 50px;
+    height: 60px;
+    scale: 4.2 4.2;
+    position: absolute;
+    bottom: -70px;
+    z-index: 2;
+    image-rendering: pixelated;
+    transition: transform 0.5s ease-in-out;
+    display: none;
+}
+@keyframes dog-pop-up-down {
+    0% { bottom: -70px; } /* Inicia debajo de la pantalla */
+    10% { bottom: 210px; } /* Sube a la posición deseada */
+    90% { bottom: 210px; } /* Se mantiene arriba */
+    100% { bottom: -70px; } /* Vuelve a bajar y desaparece */
+}
+/* Estilo para el perro riéndose */
+.dog-laughing {
+    background-image: url('img/duckhunt-sprites.png');
+    background-position: -208px -82px; /* Primer frame del perro riéndose */
+    width: 50px;
+    height: 60px;
+    position: absolute;
+    scale: 4.2 4.2;
+    bottom: -70px; /* Inicia debajo de la pantalla */
+    left: 50%; /* Centrado horizontalmente, puedes ajustar */
+    transform: translateX(-50%);
+    z-index: 1; /* Asegúrate de que esté por encima de la hierba */
+    image-rendering: pixelated;
+    display: none; /* Oculto por defecto */
+}
+
+/* Animación de sprite para el perro riéndose (frames 4 y 5 de la segunda fila) */
+@keyframes dog-laugh-sprite {
+    from{ background-position: -195px -58px; } /* Frame 4 */
+    to{ background-position: -312px -58px; } /* Frame 5 */
+}
+
+/* Animación de movimiento de subir y bajar para el perro riéndose */
+@keyframes dog-laugh-move {
+    0% { bottom: -70px; } /* Inicia debajo de la pantalla */
+    20% { bottom: 210px; } /* Sube a la posición deseada */
+    80% { bottom: 210px; } /* Se mantiene arriba */
+    100% { bottom: -70px; } /* Vuelve a bajar y desaparece */
+}
+#restart-button {
+    font-family: 'Press Start 2P', cursive;
+    background-color: #f44336; /* Rojo vibrante */
+    color: #fff;
+    border: none; /* Elimina el borde estándar */
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 
+        /* Sombra exterior para el borde grueso */
+        -3px -3px 0 0 #fff, /* Arriba izquierda */
+        3px -3px 0 0 #fff,  /* Arriba derecha */
+        -3px 3px 0 0 #fff,  /* Abajo izquierda */
+        3px 3px 0 0 #fff,   /* Abajo derecha */
+        0 0 0 3px #fff;     /* Borde principal (3px de grosor) */
+
+    transition: transform 0.1s;
+}
+
+#restart-button:active {
+    transform: translateY(2px) translateX(2px);
+    box-shadow: 
+        /* Sombras ajustadas para el estado activo (opcional, para mantener el "borde" visible) */
+        -1px -1px 0 0 #fff, 
+        1px -1px 0 0 #fff, 
+        -1px 1px 0 0 #fff, 
+        1px 1px 0 0 #fff, 
+        0 0 0 1px #fff; 
+}
+#floating-score {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 2rem;
+    font-family: 'Press Start 2P', cursive;
+    text-shadow: 2px 2px 0 #000;
+    opacity: 0; /* Inicialmente oculto */
+    pointer-events: none; /* Para que no interfiera con los clics en el juego */
+    z-index: 10;
+}
+
+/* Animación de desvanecimiento */
+@keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+.dog-with-two-ducks {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: url(img/duckhunt-sprites.png) no-repeat;
+    scale: 4.2 4.2;
+    background-position: -330px -58px; /* Posición del sprite del perro con 2 patos */
+    bottom: -70px; /* Oculto inicialmente bajo los arbustos */
+    left: 50%;
+    transform: translateX(-50%) scale(3.5);
+    z-index: 1;
+    image-rendering: pixelated;
+}
+.hit-score {
+    position: absolute;
+    font-size: 24px;
+    font-weight: bold;
+    color: yellow;
+    text-shadow: 1px 1px 3px black;
+    opacity: 1;
+    pointer-events: none;
+    transition: transform 1s ease-out, opacity 1s ease-out;
+    z-index: 9999;
+}
+
+.hit-score.fade-out {
+    transform: translateY(-30px);
+    opacity: 0;
+}
+.duck-fall {
+    transition: top 1s linear;
+    top: 90% !important;
+}
+#ducks-required-display {
+    background-color: #000; /* Fondo negro */
+    padding: 5px 10px;      /* Padding más compacto */
+    white-space: nowrap;
+    text-align: center;
+    margin: 5px 0;
+
+    /* Borde pixelado simulado */
+    border: none;
+    box-shadow: 
+        -2px -2px 0 0 #6d6e27,
+        2px -2px 0 0 #6d6e27,
+        -2px 2px 0 0 #6d6e27,
+        2px 2px 0 0 #6d6e27,
+        0 0 0 2px #6d6e27;
+}
+
+#ducks-required-display h2 {
+    font-size: 1.3rem; /* Ajustamos un poco para que quepa */
+    line-height: 1.1;
+    margin: 0;
+}
+
+#ducks-required-display span {
+    display: block;
+    font-size: 1rem;
+    margin-top: 2px;
+}
+#ducks-required-count div {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem; /* ajusta según necesites */
+    line-height: 1.2; /* espacio entre líneas */
+}
+/* Animación solo del color del texto */
+@keyframes round-flash {
+    0%   { color: #FFD700; } /* dorado */
+    25%  { color: #FF4500; } /* naranja */
+    50%  { color: #1E90FF; } /* azul */
+    75%  { color: #32CD32; } /* verde */
+    100% { color: #FFD700; } /* dorado final */
+}
+
+.round-flash {
+    animation: round-flash 1s ease-in-out 3; /* 3 repeticiones */
+    padding: 0.2em 0.5em; /* opcional, para ajustarlo */
+}
+
+/* ✨ Efecto de parpadeo dorado cuando aumentan los patos requeridos */
+.highlight-increase {
+    animation: highlightFlash 1s ease-in-out;
+}
+
+@keyframes highlightFlash {
+    0% {
+        color: #FFD700; /* dorado */
+        transform: scale(1.3);
+        text-shadow: 0 0 10px #FFD700, 0 0 20px #FFA500;
+    }
+    50% {
+        color: #fff;
+        transform: scale(1);
+        text-shadow: none;
+    }
+    100% {
+        color: #FFD700;
+        transform: scale(1.2);
+        text-shadow: 0 0 5px #FFD700;
+    }
+}
